@@ -1,0 +1,16 @@
+{
+  "name": "FiSi Drill",
+  "short_name": "FiSi Drill",
+  "description": "Prüfungstraining Fachinformatik Systemintegration",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0e0b",
+  "theme_color": "#273843",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

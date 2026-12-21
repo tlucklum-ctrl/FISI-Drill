@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FiSi Drill</title>
+<meta name="claude:search" content="Lern- und Prüfungstrainer für Fachinformatiker Systemintegration mit zufällig erzeugten Aufgaben. Übt Zahlensysteme, IPv4- und VLSM-Subnetting, IPv6-Teilnetze, Ports, OSI-Schichten, Strom und USV-Laufzeit, Logikgatter, Datenraten, RAID, Datensicherung und IT-Sicherheit. Dunkle App-Oberfläche mit grünen Akzenten, Fehlertraining, Statistik, Prüfung auf Zeit, Bestenliste und Backup-Code.">
+<meta name="theme-color" content="#273843">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FiSi Drill">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0e0b;--ink:#f1f4ee;--mu:#a9b2a5;--lime:#8cc152;--blue:#3a78c4;--card:rgba(255,255,255,.055);--ln:rgba(255,255,255,.16);--bad:#ff7466;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",sans-serif;overflow-x:clip;min-height:100vh;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#273843 0%,#1e2c1b 48%,#0b0e0b 100%)}
+main{max-width:600px;margin:0 auto;padding:max(22px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 140px max(16px,env(safe-area-inset-left))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.wm{margin:8px 0 0;text-align:center;font:italic 800 clamp(54px,17vw,92px)/.9 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em}
+.wm b{color:var(--blue);font-weight:800}.wm i{color:var(--lime);font-style:inherit}
+.sub{text-align:center;margin:6px 0 0;font:italic 500 clamp(14px,4vw,19px)/1.2 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.04em;color:#e6ebe2}
+.hi{text-align:center;margin:18px 0 6px;font:300 italic clamp(30px,9vw,42px)/1.1 -apple-system,system-ui,sans-serif}
+.grp{position:relative;border:1.5px solid var(--ln);border-radius:26px;background:var(--card);margin:40px 0 0;padding:12px 18px 4px}
+.tag{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--lime);color:#13230b;font-weight:700;padding:3px 16px;border-radius:99px;font-size:16px;white-space:nowrap}
+.row{display:flex;gap:16px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--ln);text-align:left;padding:14px 0}
+.row:last-child{border-bottom:0}
+.ico{flex:none;width:56px;height:56px;border-radius:15px;background:#213447;display:grid;place-items:center;color:var(--lime)}
+.ico svg{width:30px;height:30px}
+.gl{width:32px;height:32px;border-radius:50%;background:var(--lime);color:#13230b;display:grid;place-items:center;font:800 19px/1 -apple-system,system-ui,sans-serif}
+.gl.sq{border-radius:6px}
+.row h3{margin:0;font-size:clamp(18px,5vw,21px);line-height:1.2}
+.row p{margin:3px 0 0;color:var(--mu);font-size:15px;line-height:1.3}
+.chev{margin-left:auto;flex:none;width:22px;height:22px;color:var(--lime)}
+.acc{margin-left:auto;flex:none;font:700 14px var(--mono);padding:3px 8px;border-radius:9px;background:rgba(0,0,0,.3)}
+.acc+.chev{margin-left:0}
+.acc.lo{color:var(--bad)}.acc.mid{color:#f0c35a}.acc.hi{color:var(--lime)}
+.train{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;margin-top:22px}
+.train button{min-height:64px;border-radius:22px;border:1.5px solid var(--ln);background:var(--card);font-weight:700;font-size:16px;display:flex;align-items:center;gap:10px;padding:10px 14px;text-align:left;line-height:1.2}
+.train button:first-child{background:var(--lime);color:#13230b;border-color:var(--lime)}
+.train svg{width:26px;height:26px;flex:none}
+.train button:disabled{opacity:.45}
+.train small{display:block;font-weight:500;font-size:13px;opacity:.8}
+</style>
+<section id="v-home">
+  <h1 class="wm"><b>FiSi</b> <i>Drill</i></h1>
+  <p class="sub">Prüfungstraining Systemintegration</p>
+  <p class="hi" id="greet">Guten Abend!</p>
+  <div class="train">
+    <button type="button" id="b-weak"><span data-i="target"></span><span>Schwächen trainieren<small>Gemischt, Schwaches öfter</small></span></button>
+    <button type="button" id="b-retry"><span data-i="repeat"></span><span>Fehler wiederholen<small id="retryN">0 offen</small></span></button>
+  </div>
+  <div id="mods"></div>
+</section>
+
+<style>
+.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
+.pill{min-height:56px;border-radius:30px;border:0;background:#1b1d1b;color:var(--lime);font-weight:700;font-size:clamp(14px,3.8vw,17px);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px}
+.pill svg{width:22px;height:22px;flex:none}
+.card{border:1.5px solid var(--ln);border-radius:26px;background:var(--card);padding:20px}
+.dur{margin-top:18px;text-align:center}
+.dur strong{display:block;font-size:clamp(40px,12vw,56px);line-height:1.1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:8px 0 0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:rgba(255,255,255,.12)}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:rgba(255,255,255,.12)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:32px;border-radius:16px;background:#fff;margin-top:-12px;border:0}
+input[type=range]::-moz-range-thumb{width:52px;height:32px;border-radius:16px;background:#fff;border:0}
+.ticks{display:flex;justify-content:space-between;padding:0 22px;color:#566055}
+.ticks span{width:2px;height:12px;background:currentColor}
+.ticks span.on{color:var(--blue)}
+.start{display:block;width:100%;margin:20px 0 14px;min-height:110px;border:0;border-radius:60px;background:var(--lime);color:#13230b;font-weight:800;font-size:clamp(26px,7vw,32px);line-height:1.15}
+.start small{display:block;font-size:18px;font-weight:600;opacity:.75}
+.start:disabled{background:#394236;color:#7c8578}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.07);border-radius:18px;padding:4px}
+.seg button{min-height:46px;border:0;background:none;border-radius:14px;font-weight:600;font-size:17px}
+.seg button[aria-pressed=true]{background:#5c665a}
+.tg{display:flex;align-items:center;gap:14px;width:100%;margin-top:10px;min-height:64px;padding:8px 14px;border:1.5px solid var(--ln);border-radius:22px;background:var(--card);text-align:left;font-weight:600;font-size:18px}
+.tg .ico{width:44px;height:44px;border-radius:12px}
+.tg .ico svg{width:24px;height:24px}
+.tg .gl{width:26px;height:26px;font-size:16px}
+.tg[aria-pressed=true]{border-color:var(--lime);background:rgba(140,193,82,.14)}
+.tg .ck{margin-left:auto;width:26px;height:26px;border-radius:8px;border:2px solid var(--ln);display:grid;place-items:center;flex:none}
+.tg[aria-pressed=true] .ck{background:var(--lime);border-color:var(--lime);color:#13230b}
+.lh{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px}
+.lh h2{margin:0;font-size:20px}
+.lnk{background:none;border:0;color:var(--lime);font-weight:600;min-height:44px;padding:0 4px}
+</style>
+<section id="v-exam" hidden>
+  <h1 class="wm"><b>FiSi</b> <i>Drill</i></h1>
+  <div class="duo">
+    <button class="pill" id="b-board" type="button"></button>
+    <button class="pill" id="b-hist" type="button"></button>
+    <button class="pill" id="b-stat" type="button"></button>
+  </div>
+  <div class="card dur">
+    <strong id="durL">10 Minuten</strong>
+    <label for="dur" class="sr" style="position:absolute;left:-9999px">Prüfungsdauer in Minuten</label>
+    <input type="range" id="dur" min="10" max="60" step="5" value="10">
+    <div class="ticks" id="ticks"></div>
+  </div>
+  <button class="start" id="b-start" type="button">Prüfung starten<small id="startN">0 Module</small></button>
+  <div class="seg" id="ediff">
+    <button type="button" data-d="n" aria-pressed="true">Normal</button>
+    <button type="button" data-d="x" aria-pressed="false">Experte</button>
+  </div>
+  <button class="tg" type="button" id="b-wt" aria-pressed="true"><span class="ico"><span data-i="target"></span></span><span>Schwächen stärker gewichten<small style="display:block;font-weight:500;font-size:14px;color:var(--mu)">Module mit vielen Fehlern kommen öfter</small></span><span class="ck"></span></button>
+  <div class="lh"><h2>Module</h2><button class="lnk" id="b-all" type="button">Alle wählen</button></div>
+  <div id="tgl"></div>
+</section>
+
+<style>
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.back{min-width:44px;min-height:44px;border-radius:22px;border:1.5px solid var(--ln);background:var(--card);display:grid;place-items:center;padding:0 12px;font-weight:600}
+.back svg{width:22px;height:22px}
+.top h2{margin:0;font-size:20px;line-height:1.2;flex:1}
+.stat{font:600 16px var(--mono);color:var(--lime);white-space:nowrap}
+.stat.warn{color:var(--bad)}
+.pr{margin:0;color:#dfe5dc;font-size:17px}
+.big{font:700 clamp(26px,7.5vw,38px)/1.15 var(--mono);overflow-wrap:anywhere;margin:10px 0 2px;color:#fff}
+.big.sm{font-size:clamp(20px,5.6vw,30px)}
+.big sub{font-size:.45em;color:var(--mu)}
+.gate{display:block;width:min(320px,100%);margin:14px auto 0;color:#fff}
+.tt{border-collapse:collapse;margin:14px auto 0;font:600 20px var(--mono)}
+.tt th,.tt td{border:1px solid var(--ln);padding:6px 20px;text-align:center}
+.tt th{color:var(--lime)}
+.fl{display:block;margin-top:16px}
+.fl>span{display:block;font-weight:600;margin-bottom:6px;color:#e8ede4}
+.fl input,.fl select{width:100%;min-height:50px;font:500 17px var(--mono);background:rgba(0,0,0,.35);border:1.5px solid var(--ln);border-radius:14px;padding:10px 14px}
+.fl select{font-family:inherit}
+.fl.ok input,.fl.ok select{border-color:var(--lime);background:rgba(140,193,82,.12)}
+.fl.bad input,.fl.bad select{border-color:var(--bad);background:rgba(255,116,102,.1)}
+.sol{display:block;font-style:normal;margin-top:6px;font:600 15px var(--mono);color:var(--bad)}
+.fl.ok .sol{color:var(--lime)}
+.acts{display:grid;gap:10px;margin-top:22px}
+.btn{min-height:56px;border:0;border-radius:20px;background:var(--lime);color:#13230b;font-weight:800;font-size:19px}
+.btn2{min-height:50px;border:1.5px solid var(--ln);border-radius:20px;background:var(--card);font-weight:600}
+.ex{margin-top:18px;padding:16px;border-radius:18px;background:rgba(0,0,0,.3);border-left:4px solid var(--lime);font-size:16px;line-height:1.55}
+.ex b{color:var(--lime)}
+.ex.no{border-left-color:var(--bad)}
+.ex.no b{color:var(--bad)}
+.learn{margin:-4px 0 16px;border-radius:16px;background:rgba(58,120,196,.16);border:1px solid rgba(58,120,196,.45)}
+.learn summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 14px;font-weight:700;color:#9cc3f0}
+.learn div{padding:0 14px 14px;font-size:15.5px;line-height:1.55}
+.learn div p{margin:0 0 8px}
+.learn code{font:600 14.5px var(--mono);background:rgba(0,0,0,.3);padding:1px 5px;border-radius:5px}
+.scn{font-size:19px;font-weight:600;line-height:1.4;margin:12px 0 0}
+</style>
+<section id="v-quiz" hidden>
+  <div class="top">
+    <button class="back" id="b-back" type="button" aria-label="Zurück"></button>
+    <h2 id="qT"></h2>
+    <span class="stat" id="qS"></span>
+  </div>
+  <form class="card" id="qf" autocomplete="off" novalidate>
+    <details class="learn" id="learn"><summary>So geht's</summary><div id="learnT"></div></details>
+    <div id="qP"></div>
+    <div id="qF"></div>
+    <div class="acts"><button class="btn" id="b-go" type="submit">Prüfen</button></div>
+    <div id="qE"></div>
+  </form>
+</section>
+
+<style>
+.res{text-align:center}
+.res .n{font-size:clamp(64px,20vw,96px);font-weight:800;line-height:1;color:var(--lime);margin:10px 0 0}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.kv div{background:rgba(0,0,0,.28);border-radius:16px;padding:12px 6px}
+.kv b{display:block;font-size:22px}
+.kv span{font-size:13px;color:var(--mu)}
+.lst{list-style:none;margin:0;padding:0}
+.lst li{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--ln)}
+.lst li:last-child{border:0}
+.lst .rk{flex:none;width:34px;height:34px;border-radius:50%;background:#213447;color:var(--lime);display:grid;place-items:center;font-weight:800}
+.lst .tx{flex:1}
+.lst .tx small{display:block;color:var(--mu);font-size:14px}
+.lst .sc{font:700 18px var(--mono);color:var(--lime);text-align:right}
+.lst .sc small{display:block;font:500 13px -apple-system,system-ui,sans-serif;color:var(--mu)}
+.empty{color:var(--mu);text-align:center;padding:26px 0}
+.sb{display:block;height:8px;border-radius:8px;background:rgba(255,255,255,.1);margin-top:7px;overflow:hidden}
+.sb i{display:block;height:100%;border-radius:8px}
+.lst .note{display:block;color:var(--mu);font-size:14px;padding:4px 0 10px}
+</style>
+<section id="v-res" hidden>
+  <div class="card res">
+    <p class="pr">Prüfung beendet</p>
+    <p class="n" id="rN">0</p>
+    <p class="pr">Punkte</p>
+    <div class="kv" id="rKV"></div>
+    <div class="acts"><button class="btn" id="b-again" type="button">Nochmal</button><button class="btn2" id="b-rb" type="button">Zur Bestenliste</button></div>
+  </div>
+</section>
+<section id="v-list" hidden>
+  <div class="top"><button class="back" id="b-lback" type="button" aria-label="Zurück"></button><h2 id="lT">Bestenliste</h2></div>
+  <div class="card"><ul class="lst" id="lL"></ul></div>
+</section>
+
+<style>
+.set label.fl input,.set label.fl select{font-family:inherit}
+.set textarea{width:100%;font:500 14px var(--mono);background:rgba(0,0,0,.35);border:1.5px solid var(--ln);border-radius:14px;padding:10px 14px;color:inherit;resize:vertical;overflow-wrap:anywhere}
+.set h2{margin:0 0 4px;font-size:22px}
+.set p.note{color:var(--mu);font-size:15px;margin:8px 0 0}
+.set .seg{margin-top:6px}
+.danger{margin-top:24px;width:100%;min-height:50px;border-radius:18px;border:1.5px solid var(--bad);background:none;color:var(--bad);font-weight:700}
+.danger.armed{background:var(--bad);color:#200}
+</style>
+<section id="v-set" class="set" hidden>
+  <h1 class="wm"><b>FiSi</b> <i>Drill</i></h1>
+  <div class="card" style="margin-top:24px">
+    <h2>Einstellungen</h2>
+    <label class="fl" for="s-name"><span>Dein Name</span><input id="s-name" maxlength="24" autocomplete="off"></label>
+    <label class="fl" for="s-bits"><span>Bittiefe bei Zahlensystemen</span>
+      <select id="s-bits"><option value="auto">Automatisch (Normal 8, Experte 16)</option><option value="4">4 Bit</option><option value="8">8 Bit</option><option value="16">16 Bit</option></select></label>
+    <div class="fl"><span>Schwierigkeit im Übungsmodus</span>
+      <div class="seg" id="pdiff"><button type="button" data-d="n" aria-pressed="true">Normal</button><button type="button" data-d="x" aria-pressed="false">Experte</button></div></div>
+    <p class="note">Experte heißt: Präfixe abseits der Oktettgrenzen, mehr VLSM-Netze, IPv6 mit 8 Teilnetzen, USV mit cos φ und Wirkungsgrad, MiB und GiB, Videogrößen und mehr Personen bei Schlüsselzahlen.</p>
+    <p class="note">Ergebnisse bleiben nur in diesem Browser auf diesem Gerät. Für den Umzug gibt es unten das Backup.</p>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h2>Backup</h2>
+    <p class="note">Speichert Bestenliste, Verlauf, Statistik, offene Fehler und Einstellungen als Code. Den kannst du dir in die Notizen legen und auf einem anderen Gerät wieder einspielen.</p>
+    <div class="acts"><button class="btn" id="b-exp" type="button">Backup-Code erzeugen</button></div>
+    <label class="fl" for="bk-out" hidden id="bk-outL"><span>Dein Backup-Code</span><textarea id="bk-out" readonly rows="4"></textarea></label>
+    <label class="fl" for="bk-in"><span>Backup-Code einfügen</span><textarea id="bk-in" rows="3" placeholder="Code hier einfügen"></textarea></label>
+    <div class="acts"><button class="btn2" id="b-imp" type="button">Wiederherstellen</button></div>
+    <p class="note" id="bk-msg" role="status"></p>
+    <button class="danger" id="b-reset" type="button">Alle Ergebnisse löschen</button>
+  </div>
+</section>
+
+</main>
+
+<style>
+.tabs{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(460px,calc(100% - 32px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:rgba(34,36,34,.86);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--ln);border-radius:44px;padding:6px}
+.tabs button{border:0;background:none;border-radius:36px;padding:8px 0 6px;display:grid;justify-items:center;gap:2px;font-weight:600;font-size:14px;min-height:60px}
+.tabs svg{width:30px;height:30px}
+.tabs button[aria-current=page]{background:#0d0f0d;color:var(--lime)}
+</style>
+<nav class="tabs" id="tabs">
+  <button type="button" data-v="home"><span data-i="book"></span>Übung</button>
+  <button type="button" data-v="exam"><span data-i="cap"></span>Prüfung</button>
+  <button type="button" data-v="set"><span data-i="sliders"></span>Einstellungen</button>
+</nav>
+
+<script>
+{
+/* ===== Aufgaben-Generatoren (reine Logik) ===== */
+const FD=window.FD={S:{name:'Tim',bits:'auto',diff:'n'}};
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=(x,d=2)=>Number(x).toLocaleString('de-DE',{maximumFractionDigits:d});
+const fmtS=x=>Number(x).toLocaleString('de-DE',{maximumSignificantDigits:6});
+const F=(label,type,ans,show,o={})=>Object.assign({label,type,ans,show:String(show)},o);
+
+/* IPv4 */
+const mask=p=>p?(0xFFFFFFFF<<(32-p))>>>0:0;
+const i2ip=n=>[24,16,8,0].map(s=>(n>>>s)&255).join('.');
+const ip2i=s=>{const m=String(s).trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);if(!m)return null;const o=m.slice(1).map(Number);if(o.some(x=>x>255))return null;return((o[0]<<24)>>>0)+(o[1]<<16)+(o[2]<<8)+o[3]};
+const rndIP=()=>{let a=pick([10,172,192,R(1,223)]);if(a===127)a=128;const b=a===172?R(16,31):a===192?168:R(0,255);return ip2i(`${a}.${b}.${R(0,255)}.${R(1,254)}`)};
+const magic=(p,ip)=>{if(p%8===0)return `/${p} endet auf einer Oktettgrenze: Die ersten ${p/8} Oktette bleiben, für die Netz-ID wird der Rest 0, für den Broadcast 255.`;
+  const k=Math.floor(p/8),mo=(mask(p)>>>(24-8*k))&255,bl=256-mo,o=(ip>>>(24-8*k))&255,st=Math.floor(o/bl)*bl;
+  return `Interessantes Oktett ist das ${k+1}. Dort steht in der Maske ${mo}, die Blockgröße ist also 256 − ${mo} = ${bl}. ${o} liegt im Block ${st} bis ${st+bl-1}.`};
+
+/* IPv6 */
+const v6c=b=>{const h=Array.from({length:8},(_,i)=>Number((b>>BigInt(112-16*i))&0xffffn));let bs=-1,bl=0;
+  for(let i=0;i<8;){if(h[i]===0){let j=i;while(j<8&&h[j]===0)j++;if(j-i>bl&&j-i>1){bs=i;bl=j-i}i=j}else i++}
+  const t=h.map(x=>x.toString(16));return bs<0?t.join(':'):t.slice(0,bs).join(':')+'::'+t.slice(bs+bl).join(':')};
+const v6p=s=>{if(!s||(s.match(/::/g)||[]).length>1)return null;let p;
+  if(s.includes('::')){const[l,r]=s.split('::'),L=l?l.split(':'):[],Rr=r?r.split(':'):[],f=8-L.length-Rr.length;if(f<1)return null;p=[...L,...Array(f).fill('0'),...Rr]}else p=s.split(':');
+  if(p.length!==8||p.some(x=>!/^[0-9a-f]{1,4}$/.test(x)))return null;return p.reduce((a,x)=>(a<<16n)|BigInt('0x'+x),0n)};
+
+/* Zahlensysteme */
+const bitsFor=d=>FD.S.bits==='auto'?(d==='x'?16:8):+FD.S.bits;
+const grp=b=>b.replace(/\B(?=(\d{4})+$)/g,' ');
+const setb=n=>{const a=[];for(let i=20;i>=0;i--)if(n&(2**i))a.push(2**i);return a.join(' + ')};
+
+/* Daten */
+const PORTS=[['FTP (Steuerung)',[21],'TCP'],['FTP (Daten)',[20],'TCP'],['SSH',[22],'TCP'],['Telnet',[23],'TCP'],['SMTP',[25],'TCP'],['DNS',[53],'TCP und UDP'],['DHCP',[67,68],'UDP'],['TFTP',[69],'UDP'],['HTTP',[80],'TCP'],['Kerberos',[88],'TCP und UDP'],['POP3',[110],'TCP'],['NTP',[123],'UDP'],['IMAP',[143],'TCP'],['SNMP',[161],'UDP'],['LDAP',[389],'TCP und UDP'],['HTTPS',[443],'TCP'],['SMB',[445],'TCP'],['Syslog',[514],'UDP'],['SMTP Submission',[587],'TCP'],['LDAPS',[636],'TCP'],['IMAPS',[993],'TCP'],['POP3S',[995],'TCP'],['MySQL',[3306],'TCP'],['RDP',[3389],'TCP'],['SIP',[5060],'TCP und UDP']];
+const RARE=['Kerberos','LDAPS','MySQL','SIP','SMTP Submission','Syslog','FTP (Daten)'];
+const OSI=[['Ethernet',[2]],['WLAN (IEEE 802.11)',[2]],['PPP',[2]],['ARP',[2,3]],['IPv4',[3]],['IPv6',[3]],['ICMP',[3]],['IPsec',[3]],['TCP',[4]],['UDP',[4]],['HTTP',[7]],['HTTPS',[7]],['FTP',[7]],['SMTP',[7]],['DNS',[7]],['DHCP',[7]],['SSH',[7]],['SNMP',[7]],['IMAP',[7]],['Hub',[1]],['Repeater',[1]],['Switch',[2]],['Bridge',[2]],['Router',[3]],['Layer-3-Switch',[3]],['Netzwerkkabel / RJ45',[1]],['Glasfaser-Transceiver',[1]]];
+const LN=['Bitübertragung','Sicherung','Vermittlung','Transport','Sitzung','Darstellung','Anwendung'];
+const GN={AND:'&',OR:'≥1',XOR:'=1',NOT:'1',NAND:'&',NOR:'≥1',XNOR:'=1'};
+const INV=['NOT','NAND','NOR','XNOR'];
+const GEX={AND:'AND: Symbol &. Y = 1 nur, wenn alle Eingänge 1 sind.',OR:'OR: Symbol ≥1. Y = 1, sobald mindestens ein Eingang 1 ist.',XOR:'XOR: Symbol =1. Y = 1, wenn genau ein Eingang 1 ist.',NOT:'NOT: Symbol 1 mit Negationskreis. Ein Eingang, der Ausgang ist invertiert.',NAND:'NAND: Symbol & mit Negationskreis. Invertiertes AND, Y = 0 nur bei 1 und 1.',NOR:'NOR: Symbol ≥1 mit Negationskreis. Invertiertes OR, Y = 1 nur bei 0 und 0.',XNOR:'XNOR: Symbol =1 mit Negationskreis. Y = 1, wenn beide Eingänge gleich sind.'};
+const TT={AND:[0,0,0,1],OR:[0,1,1,1],NAND:[1,1,1,0],NOR:[1,0,0,0],XOR:[0,1,1,0],XNOR:[1,0,0,1]};
+const TYPES=['Privat','Öffentlich','Loopback','APIPA (Link-Local)','Multicast','Experimentell / reserviert'];
+const RAIDEX={'0':'RAID 0 (Striping): volle Kapazität n · s, aber keine Redundanz. Fällt eine Platte aus, ist alles weg.','1':'RAID 1 (Spiegelung): Kapazität einer Platte, eine darf ausfallen.','5':'RAID 5: (n − 1) · s, die Kapazität einer Platte geht für die verteilte Parität drauf. Eine darf ausfallen.','6':'RAID 6: (n − 2) · s, doppelte Parität. Zwei dürfen ausfallen.','10':'RAID 10: gespiegelte Paare, darüber Striping. n · s / 2. Sicher verkraftet wird eine Platte, mehr nur, wenn nicht beide Platten eines Paars ausfallen.'};
+const BKF=[
+ ['Welche Sicherungsart setzt das Archivbit NICHT zurück?',['Vollsicherung','Inkrementelle Sicherung','Differenzielle Sicherung'],'Differenzielle Sicherung','Voll und inkrementell setzen das Archivbit zurück. Differenziell lässt es stehen, darum wächst sie bis zur nächsten Vollsicherung.'],
+ ['Welche Sicherungsart ist täglich am schnellsten, beim Wiederherstellen aber am aufwendigsten?',['Vollsicherung','Inkrementelle Sicherung','Differenzielle Sicherung'],'Inkrementelle Sicherung','Inkrementell sichert nur, was sich seit der letzten Sicherung geändert hat. Wiederherstellen braucht dafür die ganze Kette.'],
+ ['Welche Sicherung wird von Tag zu Tag größer, bis die nächste Vollsicherung läuft?',['Vollsicherung','Inkrementelle Sicherung','Differenzielle Sicherung'],'Differenzielle Sicherung','Differenziell sichert immer alles seit der letzten Vollsicherung, also wächst sie jeden Tag.'],
+ ['3-2-1-Regel: Wie viele Kopien der Daten soll es geben?',['1','2','3','4'],'3','3 Kopien (inklusive Original), auf 2 verschiedenen Medientypen, 1 davon außer Haus.'],
+ ['3-2-1-Regel: Auf wie vielen verschiedenen Medientypen?',['1','2','3','4'],'2','3 Kopien, 2 Medientypen, 1 Kopie außer Haus.'],
+ ['3-2-1-Regel: Wie viele Kopien liegen außer Haus?',['0','1','2','3'],'1','3 Kopien, 2 Medientypen, 1 Kopie außer Haus.'],
+ ['Generationenprinzip (Großvater-Vater-Sohn): Wofür steht der Sohn?',['Tagessicherung','Wochensicherung','Monatssicherung','Jahressicherung'],'Tagessicherung','Sohn = täglich, Vater = wöchentlich, Großvater = monatlich.'],
+ ['Generationenprinzip (Großvater-Vater-Sohn): Wofür steht der Vater?',['Tagessicherung','Wochensicherung','Monatssicherung','Jahressicherung'],'Wochensicherung','Sohn = täglich, Vater = wöchentlich, Großvater = monatlich.'],
+ ['Generationenprinzip (Großvater-Vater-Sohn): Wofür steht der Großvater?',['Tagessicherung','Wochensicherung','Monatssicherung','Jahressicherung'],'Monatssicherung','Sohn = täglich, Vater = wöchentlich, Großvater = monatlich.'],
+ ['Was ersetzt ein RAID nicht?',['Eine Datensicherung','Ausfallsicherheit bei Plattendefekt','Höhere Lesegeschwindigkeit','Hot-Swap'],'Eine Datensicherung','RAID schützt vor Plattenausfall, nicht vor Löschen, Ransomware, Brand oder Diebstahl. Dafür brauchst du ein Backup.']];
+const CIA=[['Ein DDoS-Angriff legt den Webshop stundenlang lahm.','Verfügbarkeit'],['Ein Angreifer liest unverschlüsselte E-Mails im WLAN mit.','Vertraulichkeit'],['Der Betrag einer Überweisung wird auf dem Übertragungsweg verändert.','Integrität'],['Ransomware verschlüsselt den Fileserver, niemand kommt an die Daten.','Verfügbarkeit'],['Ein Laptop mit unverschlüsselter Festplatte voller Kundendaten wird gestohlen.','Vertraulichkeit'],['Der Hashwert einer heruntergeladenen Datei passt nicht zum veröffentlichten Wert.','Integrität'],['Stromausfall im Serverraum, eine USV gibt es nicht.','Verfügbarkeit'],['Ein Praktikant ändert ohne Berechtigung Preise in der Datenbank.','Integrität'],['Gehaltslisten liegen für alle lesbar auf einem öffentlichen Netzlaufwerk.','Vertraulichkeit'],['Die einzige Firewall fällt aus, das Internet ist für alle weg.','Verfügbarkeit']];
+const ALG=[['AES','Symmetrische Verschlüsselung','AES: symmetrische Blockchiffre, derselbe Schlüssel ver- und entschlüsselt.'],['DES / 3DES','Symmetrische Verschlüsselung','DES und 3DES sind symmetrische Blockchiffren, heute veraltet.'],['ChaCha20','Symmetrische Verschlüsselung','ChaCha20 ist eine symmetrische Stromchiffre.'],['Blowfish','Symmetrische Verschlüsselung','Blowfish ist eine symmetrische Blockchiffre.'],['RSA','Asymmetrisches Verfahren','RSA arbeitet mit öffentlichem und privatem Schlüssel.'],['ECC / ECDSA','Asymmetrisches Verfahren','Elliptische-Kurven-Verfahren sind asymmetrisch.'],['Diffie-Hellman','Asymmetrisches Verfahren','Diffie-Hellman ist ein asymmetrisches Schlüsselaustauschverfahren.'],['SHA-256','Hashverfahren','SHA-256 erzeugt einen Hashwert fester Länge, es ist keine Verschlüsselung.'],['MD5','Hashverfahren','MD5 ist ein (unsicheres) Hashverfahren, keine Verschlüsselung.'],['SHA-1','Hashverfahren','SHA-1 ist ein veraltetes Hashverfahren.']];
+const KEYQ=[['Alice will Bob eine verschlüsselte E-Mail schicken. Womit verschlüsselt sie?','Öffentlicher Schlüssel des Empfängers'],['Bob will Alices verschlüsselte E-Mail lesen. Womit entschlüsselt er?','Privater Schlüssel des Empfängers'],['Alice will ihre E-Mail digital signieren. Womit signiert sie?','Privater Schlüssel des Absenders'],['Bob will Alices Signatur prüfen. Womit prüft er?','Öffentlicher Schlüssel des Absenders']];
+const gsvg=g=>{const one=g==='NOT',inv=INV.includes(g),t=(x,y,s)=>`<text x="${x}" y="${y}" font-size="17" fill="currentColor" font-family="ui-monospace,Menlo,monospace">${s}</text>`;
+  return `<svg class="gate" viewBox="0 0 210 120" role="img" aria-label="Schaltzeichen eines Gatters"><g stroke="currentColor" stroke-width="3" fill="none">${one?'<path d="M24 60h46"/>':'<path d="M24 40h46M24 80h46"/>'}<rect x="70" y="14" width="72" height="92" rx="3"/>${inv?'<circle cx="149" cy="60" r="7"/><path d="M156 60h30"/>':'<path d="M142 60h44"/>'}</g><text x="106" y="47" text-anchor="middle" font-size="24" font-weight="700" fill="currentColor" font-family="-apple-system,system-ui,sans-serif">${GN[g]}</text>${one?t(6,66,'A'):t(6,46,'A')+t(6,86,'B')}${t(192,66,'Y')}</svg>`};
+
+const G={
+bindec(d){const b=bitsFor(d),n=R(1,2**b-1),bin=n.toString(2).padStart(b,'0'),ex=`Gesetzte Stellenwerte: ${setb(n)} = ${n}.`;
+  return Math.random()<.5?{prompt:`Wandle die ${b}-Bit-Binärzahl in Dezimal um.`,big:grp(bin),fields:[F('Dezimal','int',[n],n,{ph:'z. B. 173'})],ex}
+  :{prompt:`Wandle die Dezimalzahl in Binär um (${b} Bit).`,big:String(n),fields:[F('Binär','bin',[n],grp(bin),{ph:'z. B. 1010 1101'})],ex}},
+binhex(d){const b=bitsFor(d),n=R(1,2**b-1),bin=n.toString(2).padStart(b,'0'),hex=n.toString(16).toUpperCase().padStart(Math.ceil(b/4),'0');
+  const nib=grp(bin).split(' ').map(x=>`${x} → ${parseInt(x,2).toString(16).toUpperCase()}`).join(', ');
+  const all={bin:F('Binär','bin',[n],grp(bin)),dec:F('Dezimal','int',[n],n),hex:F('Hex','hex',[n],hex)};
+  const g=pick(['bin','dec','hex']),lab={bin:'Binär',dec:'Dezimal',hex:'Hex'},val={bin:grp(bin)+'<sub>2</sub>',dec:n+'<sub>10</sub>',hex:hex+'<sub>16</sub>'};
+  return{prompt:`Gegeben ist die Zahl in ${lab[g]} (${b} Bit). Ergänze die beiden anderen Darstellungen.`,big:val[g],fields:Object.keys(all).filter(k=>k!==g).map(k=>all[k]),ex:`Je 4 Bit ergeben eine Hex-Ziffer: ${nib}. Dezimal: ${setb(n)} = ${n}.`}},
+ipbasic(d){const p=d==='x'?R(9,30):pick([16,20,22,24,25,26,27,28,29,30]),ip=rndIP(),m=mask(p),net=(ip&m)>>>0,bc=(net|~m)>>>0;
+  return{prompt:'Bestimme Subnetzmaske, Netz-ID und Broadcast.',big:`${i2ip(ip)}/${p}`,fields:[F('Subnetzmaske','ip',[m],i2ip(m),{ph:'255.255.…'}),F('Netz-ID','ip',[net],i2ip(net)),F('Broadcast','ip',[bc],i2ip(bc))],ex:magic(p,ip)+` Netz-ID ${i2ip(net)}, Broadcast ${i2ip(bc)}.`}},
+ippro(d){const h=d==='x'?R(5,4000):R(5,500),b=Math.ceil(Math.log2(h+2)),p=32-b,ip=rndIP(),m=mask(p),net=(ip&m)>>>0,bc=(net|~m)>>>0;
+  return{prompt:`Ein Host hat die IP-Adresse unten. Sein Netz muss mindestens ${fmt(h)} Hosts fassen und soll so klein wie möglich sein.`,big:i2ip(ip),fields:[F('Subnetzmaske','ip',[m],`${i2ip(m)} (/${p})`),F('Nutzbare Hosts','int',[2**b-2],fmt(2**b-2)),F('Erster Host','ip',[net+1],i2ip(net+1)),F('Letzter Host','ip',[bc-1],i2ip(bc-1))],ex:`${fmt(h)} Hosts + Netz-ID + Broadcast = ${fmt(h+2)} Adressen. Die nächste Zweierpotenz ist 2<sup>${b}</sup> = ${fmt(2**b)}, also /${p}. `+magic(p,ip)}},
+vlsm(d){const x=d==='x',p0=x?22:24,tot=2**(32-p0),cnt=x?R(4,5):R(3,4);
+  const base=x?ip2i(`10.${R(0,255)}.${R(0,63)*4}.0`):ip2i(`192.168.${R(0,255)}.0`);
+  const names=shuf(['Verwaltung','Vertrieb','Entwicklung','Lager','Gäste-WLAN','Server','Technik','Buchhaltung']).slice(0,cnt);
+  let need,bl,sum;do{need=names.map(()=>R(2,x?500:120));bl=need.map(h=>2**Math.ceil(Math.log2(h+2)));sum=bl.reduce((a,b)=>a+b)}while(sum>tot||sum<tot*.45||new Set(bl).size<bl.length);
+  const ord=names.map((_,i)=>i).sort((a,b)=>bl[b]-bl[a]);let cur=base;const res=[];
+  ord.forEach(i=>{res[i]={net:cur,p:32-Math.log2(bl[i])};cur+=bl[i]});
+  return{prompt:`Teile das Netz per VLSM auf: größter Bedarf zuerst, lückenlos ab der Netz-ID. Angabe als Netz-ID/Präfix.`,big:`${i2ip(base)}/${p0}`,fields:names.map((nm,i)=>F(`${nm} · ${need[i]} Hosts`,'cidr4',[`${i2ip(res[i].net)}/${res[i].p}`],`${i2ip(res[i].net)}/${res[i].p}`,{ph:x?'z. B. 10.0.0.0/24':'z. B. 192.168.1.0/26'})),ex:ord.map(i=>`${names[i]}: ${need[i]} + 2 → ${bl[i]} Adressen → ${i2ip(res[i].net)}/${res[i].p} bis ${i2ip(res[i].net+bl[i]-1)}`).join('<br>')}},
+classify(){const c=pick([
+  ()=>[`10.${R(0,255)}.${R(0,255)}.${R(1,254)}`,'A','Privat'],
+  ()=>[`172.${R(16,31)}.${R(0,255)}.${R(1,254)}`,'B','Privat'],
+  ()=>[`192.168.${R(0,255)}.${R(1,254)}`,'C','Privat'],
+  ()=>{let a;do a=R(1,126);while(a===10||a===100);return[`${a}.${R(0,255)}.${R(0,255)}.${R(1,254)}`,'A','Öffentlich']},
+  ()=>{let a,b;do{a=R(128,191);b=R(0,255)}while((a===172&&b>=16&&b<=31)||(a===169&&b===254));return[`${a}.${b}.${R(0,255)}.${R(1,254)}`,'B','Öffentlich']},
+  ()=>{let a,b;do{a=R(193,223);b=R(0,255)}while(a===198&&(b===18||b===19));return[`${a}.${b}.${R(0,255)}.${R(1,254)}`,'C','Öffentlich']},
+  ()=>[`127.${R(0,255)}.${R(0,255)}.${R(1,254)}`,'A','Loopback'],
+  ()=>[`169.254.${R(1,254)}.${R(1,254)}`,'B','APIPA (Link-Local)'],
+  ()=>[`${R(224,239)}.${R(0,255)}.${R(0,255)}.${R(1,254)}`,'D','Multicast'],
+  ()=>[`${R(240,254)}.${R(0,255)}.${R(0,255)}.${R(1,254)}`,'E','Experimentell / reserviert']])();
+  return{prompt:'Ordne die Adresse ein.',big:c[0],fields:[F('Klasse','sel',[c[1]],'Klasse '+c[1],{opts:'ABCDE'.split('').map(x=>[x,'Klasse '+x])}),F('Adressart','sel',[c[2]],c[2],{opts:TYPES.map(t=>[t,t])})],ex:'Klasse nach dem 1. Oktett: A 1–126, B 128–191, C 192–223, D 224–239 (Multicast), E 240–255. Privat: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16. Loopback 127.0.0.0/8, APIPA 169.254.0.0/16.'}},
+hosts(d){const v=R(0,2);
+  if(v===0){const p=R(d==='x'?8:20,30),h=2**(32-p)-2;return{prompt:'Wie viele Hosts sind in einem Netz mit diesem Präfix nutzbar?',big:`/${p}`,fields:[F('Nutzbare Hosts','int',[h],fmt(h))],ex:`2<sup>${32-p}</sup> − 2 = ${fmt(h)}, denn Netz-ID und Broadcast fallen weg.`}}
+  if(v===1){const h=d==='x'?R(100,60000):R(5,1000),b=Math.ceil(Math.log2(h+2));return{prompt:`Ein Subnetz muss ${fmt(h)} Hosts aufnehmen und so klein wie möglich sein. Welches Präfix bekommt es?`,big:`${fmt(h)} Hosts`,fields:[F('Präfix (Zahl hinter /)','int',[32-b],'/'+(32-b),{ph:'z. B. 26'})],ex:`${fmt(h)} + 2 = ${fmt(h+2)} Adressen, nächste Zweierpotenz 2<sup>${b}</sup> = ${fmt(2**b)}, also /${32-b}.`}}
+  const p0=d==='x'?pick([8,12,16,20]):pick([16,24]),p1=Math.min(30,p0+R(1,d==='x'?8:6)),n=2**(p1-p0),h=2**(32-p1)-2;
+  return{prompt:`Ein /${p0}-Netz wird in gleich große /${p1}-Subnetze aufgeteilt.`,big:`/${p0} → /${p1}`,fields:[F('Anzahl Subnetze','int',[n],fmt(n)),F('Hosts je Subnetz','int',[h],fmt(h))],ex:`${p1-p0} geliehene Bits ergeben 2<sup>${p1-p0}</sup> = ${fmt(n)} Subnetze. Je Subnetz 2<sup>${32-p1}</sup> − 2 = ${fmt(h)} Hosts.`}},
+ipv6(d){const x=d==='x',bp=x?pick([44,48,52,56,60]):pick([48,56]),k=x?pick([2,3]):2,np=bp+k;
+  let v=0x20010db8n<<96n;for(let i=0;i<6;i++)v|=BigInt(R(0,65535))<<BigInt(16*i);
+  v=(v>>BigInt(128-bp))<<BigInt(128-bp);
+  const n=2**k,st=1n<<BigInt(128-np),idx=Math.floor((np-1)/16),step=2**(16-(np-16*idx));
+  return{prompt:`Teile das Präfix in ${n} gleich große Teilnetze. Angabe mit Präfixlänge, gekürzte Schreibweise ist okay.`,big:`${v6c(v)}/${bp}`,fields:Array.from({length:n},(_,i)=>{const s=v+BigInt(i)*st;return F(`Netz ${i+1}`,'v6',[`${s}/${np}`],`${v6c(s)}/${np}`,{p:np,ph:`2001:db8:…/${np}`})}),ex:`${n} Netze brauchen ${k} Bit mehr: /${bp} wird zu /${np}. Die Grenze liegt im ${idx+1}. Hextet, dort beträgt die Schrittweite ${step.toString(16)}<sub>16</sub> (dezimal ${step}).`}},
+ports(d){const pool=d==='x'?PORTS:PORTS.filter(p=>!RARE.includes(p[0])),e=pick(pool),PR=['TCP','UDP','TCP und UDP'].map(x=>[x,x]);
+  const pf=F('Transportprotokoll','sel',[e[2]],e[2],{opts:PR});
+  if(Math.random()<.5)return{prompt:'Welcher Port und welches Transportprotokoll gehören zu diesem Dienst?',big:e[0],fields:[F('Port','int',e[1],e[1].join(' / ')),pf],ex:`${e[0]} nutzt Port ${e[1].join(' / ')} über ${e[2]}.`};
+  const o=shuf([e,...shuf(pool.filter(y=>y!==e)).slice(0,3)]);
+  return{prompt:'Welcher Dienst läuft standardmäßig auf diesem Port?',big:`Port ${e[1][0]}`,fields:[F('Dienst','sel',[e[0]],e[0],{opts:o.map(y=>[y[0],y[0]])}),pf],ex:`Port ${e[1].join(' / ')} gehört zu ${e[0]} (${e[2]}).`}},
+osi(){const e=pick(OSI);return{prompt:'Auf welcher OSI-Schicht ist das einzuordnen?',big:e[0],fields:[F('OSI-Schicht','sel',e[1].map(String),e[1].map(n=>`${n} – ${LN[n-1]}`).join(' oder '),{opts:LN.map((l,i)=>[String(i+1),`${i+1} – ${l}`])})],ex:e[0]==='ARP'?'ARP verbindet Schicht 3 (IP) mit Schicht 2 (MAC). Je nach Lehrbuch steht es auf 2 oder 3, beides zählt.':`${e[0]} gehört auf Schicht ${e[1][0]} (${LN[e[1][0]-1]}).`}},
+power(d){const x=d==='x',v=R(0,3);
+  if(v===0){const U=pick([5,12,24,48,230]),I=pick([.5,1.5,2,2.5,3,4,6,8,10]),P=U*I;return{prompt:`Ein Gerät an ${U} V nimmt ${fmt(I)} A auf.`,fields:[F('Leistung in W','num',[P],fmt(P))],ex:`P = U · I = ${U} V · ${fmt(I)} A = ${fmt(P)} W.`}}
+  if(v===1){const P=pick([60,150,300,450,800,1200,2000,3000]),U=230,I=P/U;return{prompt:`Ein Gerät mit ${fmt(P)} W hängt an ${U} V.`,fields:[F('Stromstärke in A','num',[I],fmt(I))],ex:`I = P / U = ${fmt(P)} W / ${U} V ≈ ${fmt(I)} A.`}}
+  if(v===2){const mah=pick([5000,10000,20000,26800]),Wh=mah*3.7/1000;return{prompt:`Eine Powerbank hat ${fmt(mah)} mAh bei 3,7 V Zellspannung.`,fields:[F('Energie in Wh','num',[Wh],fmt(Wh))],ex:`W = U · Q = 3,7 V · ${fmt(mah/1000)} Ah = ${fmt(Wh)} Wh.`}}
+  const n=pick([1,2,4]),Ah=pick([7,9,12,18]),Wh=n*12*Ah;
+  if(!x){const P=pick([50,75,100,150,200,250]),t=Wh/P*60;return{prompt:`Eine USV hat ${n} × 12-V-Akku mit je ${Ah} Ah in Reihe. Angeschlossen sind ${P} W Last.`,fields:[F('Energie in Wh','num',[Wh],fmt(Wh)),F('Laufzeit in Minuten','num',[t],fmt(t,1))],ex:`In Reihe addieren sich die Spannungen: ${n*12} V · ${Ah} Ah = ${fmt(Wh)} Wh (bzw. VA·h). Laufzeit = ${fmt(Wh)} Wh / ${P} W · 60 = ${fmt(t,1)} min.`}}
+  const S2=pick([300,500,750,1000,1500]),cos=pick([.6,.7,.8,.9]),eta=pick([.85,.9,.95]),P=S2*cos,t=Wh*eta/P*60;
+  return{prompt:`USV mit ${n} × 12 V / ${Ah} Ah in Reihe, Wirkungsgrad ${fmt(eta*100)} %. Last: ${S2} VA bei cos φ = ${fmt(cos)}.`,fields:[F('Wirkleistung in W','num',[P],fmt(P)),F('Laufzeit in Minuten','num',[t],fmt(t,1))],ex:`P = S · cos φ = ${S2} VA · ${fmt(cos)} = ${fmt(P)} W. Energie ${n*12} V · ${Ah} Ah = ${fmt(Wh)} Wh, davon nutzbar ${fmt(Wh*eta)} Wh. Laufzeit = ${fmt(Wh*eta)} / ${fmt(P)} · 60 = ${fmt(t,1)} min.`}},
+gates(){const g=pick(Object.keys(GN));return{prompt:'Welches Gatter zeigt dieses Schaltzeichen (DIN EN 60617)?',html:gsvg(g),fields:[F('Gatter','sel',[g],g,{opts:Object.keys(GN).map(k=>[k,k])})],ex:GEX[g]}},
+truth(d){const g=pick(Object.keys(TT)),rows=['00','01','10','11'];
+  if(Math.random()<.5)return{prompt:d==='x'?'Fülle die Wahrheitstabelle für dieses Schaltzeichen aus.':'Fülle die Wahrheitstabelle für dieses Gatter aus.',big:d==='x'?'':g,html:d==='x'?gsvg(g):'',fields:rows.map((r,i)=>F(`A = ${r[0]}, B = ${r[1]} → Y`,'sel',[String(TT[g][i])],TT[g][i],{opts:[['0','0'],['1','1']]})),ex:`${GEX[g]} Für 00, 01, 10, 11 ergibt das Y = ${TT[g].join(', ')}.`};
+  return{prompt:'Welches Gatter erzeugt diese Wahrheitstabelle?',html:`<table class="tt"><tr><th>A</th><th>B</th><th>Y</th></tr>${rows.map((r,i)=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${TT[g][i]}</td></tr>`).join('')}</table>`,fields:[F('Gatter','sel',[g],g,{opts:Object.keys(TT).map(k=>[k,k])})],ex:GEX[g]}},
+transfer(d){const x=d==='x',v=R(0,2);
+  const SZ=x?[[650,'MB',1e6],[4.7,'GB',1e9],[2,'GiB',2**30],[500,'MiB',2**20],[25,'GB',1e9],[1.5,'TB',1e12]]:[[650,'MB',1e6],[4.7,'GB',1e9],[2,'GB',1e9],[500,'MB',1e6],[25,'GB',1e9]];
+  const RT=[[16,'Mbit/s',1e6],[50,'Mbit/s',1e6],[100,'Mbit/s',1e6],[250,'Mbit/s',1e6],[1,'Gbit/s',1e9],[10,'Gbit/s',1e9]];
+  const s=pick(SZ),r=v===2?pick(RT.slice(0,4)):pick(RT),u=x?R(11,19)*5:pick([100,100,80]),bits=s[0]*s[2]*8,rate=r[0]*r[2],eff=rate*u/100;
+  const note=x?'1 MB = 10⁶ Byte, 1 MiB = 2²⁰ Byte.':'Rechne dezimal: 1 MB = 10⁶ Byte.';
+  if(v===0){const t=bits/eff;return{prompt:`${fmt(s[0])} ${s[1]} werden über ${fmt(r[0])} ${r[1]} übertragen${u<100?`, nutzbar sind ${u} % der Bandbreite`:''}. ${note}`,fields:[F('Dauer in Sekunden','num',[t],fmt(t,t<10?2:1))],ex:`${fmt(s[0])} ${s[1]} = ${fmt(bits,0)} Bit. Effektive Rate ${fmt(eff,0)} bit/s. t = ${fmt(bits,0)} / ${fmt(eff,0)} ≈ ${fmt(t,1)} s.`}}
+  if(v===1){const m=pick([1,5,10,30,60]),gb=eff*m*60/8/1e9;return{prompt:`Eine ${fmt(r[0])}-${r[1]}-Leitung läuft ${m} Minuten ${u<100?`mit ${u} % Auslastung`:'voll ausgelastet'}.`,fields:[F('Datenmenge in GB (10⁹ Byte)','num',[gb],fmt(gb,3))],ex:`${fmt(eff,0)} bit/s · ${m*60} s = ${fmt(eff*m*60,0)} Bit. Durch 8 ergibt das ${fmt(gb*1e9,0)} Byte ≈ ${fmt(gb,3)} GB.`}}
+  const t=Math.max(1,Math.round(bits/eff)),pct=bits/(rate*t)*100;return{prompt:`${fmt(s[0])} ${s[1]} wurden in ${fmt(t)} s über eine ${fmt(r[0])}-${r[1]}-Leitung übertragen. ${note}`,fields:[F('Auslastung in %','num',[pct],fmt(pct,1))],ex:`Möglich wären ${fmt(rate*t,0)} Bit in ${fmt(t)} s, übertragen wurden ${fmt(bits,0)} Bit. ${fmt(bits,0)} / ${fmt(rate*t,0)} ≈ ${fmt(pct,1)} %.`}},
+rates(d){const U=[['kbit/s',1e3],['Mbit/s',1e6],['Gbit/s',1e9],['kB/s',8e3],['MB/s',8e6],['GB/s',8e9]].concat(d==='x'?[['KiB/s',8*1024],['MiB/s',8*2**20]]:[]);
+  let a,b,val,r;do{a=pick(U);b=pick(U);val=pick([1,2.5,8,10,12.5,40,100,125,250,400,600,800]);r=val*a[1]/b[1]}while(a===b||r<.01||r>1e6||(a[0].includes('bit')===b[0].includes('bit')&&Math.random()<.6));
+  return{prompt:'Rechne die Datenrate um.',big:`${fmt(val)} ${a[0]}`,fields:[F(`Ergebnis in ${b[0]}`,'num',[r],fmtS(r),{tol:.005,abs:0})],ex:`${fmt(val)} ${a[0]} = ${fmtS(val*a[1])} bit/s. 1 ${b[0]} = ${fmtS(b[1])} bit/s. ${fmtS(val*a[1])} / ${fmtS(b[1])} = ${fmtS(r)} ${b[0]}.`}},
+storage(d){const x=d==='x',v=R(0,x?3:2);
+  if(v===0){const lv=pick(['0','1','5','6','10']),n=lv==='1'?2:lv==='5'?R(3,6):lv==='6'?R(4,8):lv==='10'?pick([4,6,8]):R(2,4),s=pick([1,2,4,8,12,16]);
+    const use={'0':n*s,'1':s,'5':(n-1)*s,'6':(n-2)*s,'10':n*s/2}[lv],ft={'0':0,'1':1,'5':1,'6':2,'10':1}[lv];
+    return{prompt:`Berechne Nutzkapazität und Ausfallsicherheit.`,big:`RAID ${lv} · ${n} × ${s} TB`,fields:[F('Nutzbare Kapazität in TB','num',[use],fmt(use)),F('Plattenausfälle, die sicher verkraftet werden','int',[ft],ft)],ex:RAIDEX[lv]}}
+  if(v===1){const [w,h]=pick([[1920,1080],[3840,2160],[1280,720],[6000,4000],[800,600],[2560,1440]]),bpp=pick([8,16,24,32]),B=w*h*bpp/8;
+    if(!x){const mib=B/2**20;return{prompt:`Ein unkomprimiertes Bild hat ${fmt(w)} × ${fmt(h)} Pixel bei ${bpp} Bit Farbtiefe.`,fields:[F('Größe in MiB (1 MiB = 1.048.576 Byte)','num',[mib],fmt(mib,2))],ex:`${fmt(w)} · ${fmt(h)} · ${bpp} Bit / 8 = ${fmt(B,0)} Byte. Geteilt durch 1.048.576 ≈ ${fmt(mib,2)} MiB.`}}
+    const fps=pick([25,30,60]),sec=pick([10,30,60,120]),gib=B*fps*sec/2**30;return{prompt:`Ein unkomprimiertes Video: ${fmt(w)} × ${fmt(h)} Pixel, ${bpp} Bit Farbtiefe, ${fps} Bilder/s, ${sec} s lang.`,fields:[F('Größe in GiB (2³⁰ Byte)','num',[gib],fmt(gib,2))],ex:`Ein Bild: ${fmt(B,0)} Byte. · ${fps} fps · ${sec} s = ${fmt(B*fps*sec,0)} Byte. Geteilt durch 1.073.741.824 ≈ ${fmt(gib,2)} GiB.`}}
+  if(v===2){const X=pick([10,20,30,40,60]),s=pick([4,8,12,16]),p=pick([89,119,179,249,329]),n=Math.ceil(X/s)+1;return{prompt:`Ein NAS soll mindestens ${X} TB nutzbar im RAID 5 bieten. Platten mit ${s} TB kosten je ${p} €.`,fields:[F('Anzahl Platten (mindestens)','int',[n],n),F('Kosten in €','num',[n*p],fmt(n*p))],ex:`RAID 5 nutzt (n − 1) · ${s} TB. ${X} / ${s} = ${fmt(X/s)} → aufgerundet ${n-1} Datenplatten + 1 für Parität = ${n} Platten. ${n} · ${p} € = ${fmt(n*p)} €.`}}
+  const tb=pick([1,2,4,8,12,16,20]),tib=tb*1e12/2**40;return{prompt:`Eine Festplatte ist vom Hersteller mit ${tb} TB angegeben (1 TB = 10¹² Byte). Was zeigt ein Betriebssystem an, das in TiB rechnet?`,fields:[F('Kapazität in TiB','num',[tib],fmt(tib,3),{tol:.003})],ex:`${tb} · 10¹² / 2⁴⁰ = ${fmt(tib,3)} TiB. Deshalb "fehlen" scheinbar rund 9 %.`}},
+backup(){const D=['Mo','Di','Mi','Do','Fr','Sa'],DL=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+  if(Math.random()<.55){const t=pick(['inkrementelle','differenzielle']),k=R(1,5),inc=t==='inkrementelle';
+    const a=`Voll (So) + ${D.slice(0,k+1).join(', ')}`,b=`Voll (So) + ${D[k]}`,c=`Nur ${D[k]}`,e=`Voll (So) + ${D.slice(0,k).join(', ')}`,ok=inc?a:b;
+    return{prompt:`Sonntags läuft eine Vollsicherung, Montag bis Samstag jeden Abend eine ${t} Sicherung. Am ${DL[k]} fällt der Server nach der Abendsicherung aus.`,fields:[F('Benötigte Sicherungen','sel',[ok],ok,{opts:shuf([a,b,c,e]).map(o=>[o,o])}),F('Anzahl Sicherungen insgesamt','int',[inc?k+2:2],inc?k+2:2)],ex:inc?'Inkrementell sichert nur die Änderungen seit der letzten Sicherung jeder Art. Zum Wiederherstellen brauchst du die Vollsicherung und lückenlos jede inkrementelle danach.':'Differenziell sichert alle Änderungen seit der letzten Vollsicherung. Zum Wiederherstellen reichen die Vollsicherung und die letzte differenzielle.'}}
+  const f=pick(BKF);return{prompt:f[0],fields:[F('Antwort','sel',[f[2]],f[2],{opts:f[1].map(o=>[o,o])})],ex:f[3]}},
+security(d){const v=R(0,3);
+  if(v===0){const c=pick(CIA);return{prompt:'Welches Schutzziel ist hier vor allem verletzt?',big:'',html:`<p class="scn">${c[0]}</p>`,fields:[F('Schutzziel','sel',[c[1]],c[1],{opts:['Vertraulichkeit','Integrität','Verfügbarkeit'].map(o=>[o,o])})],ex:'Vertraulichkeit: nur Befugte können Daten lesen. Integrität: Daten sind unverändert und korrekt. Verfügbarkeit: Systeme und Daten sind nutzbar, wenn man sie braucht.'}}
+  if(v===1){const a=pick(ALG);return{prompt:'Zu welcher Art gehört dieses Verfahren?',big:a[0],fields:[F('Art','sel',[a[1]],a[1],{opts:['Symmetrische Verschlüsselung','Asymmetrisches Verfahren','Hashverfahren'].map(o=>[o,o])})],ex:a[2]}}
+  if(v===2){const n=d==='x'?R(10,500):R(3,40),sy=n*(n-1)/2;return{prompt:`${n} Personen sollen paarweise vertraulich kommunizieren können.`,fields:[F('Schlüssel bei symmetrischer Verschlüsselung','int',[sy],fmt(sy)),F('Schlüssel bei asymmetrischer Verschlüsselung','int',[2*n],2*n)],ex:`Symmetrisch braucht jedes Paar einen eigenen Schlüssel: n · (n − 1) / 2 = ${n} · ${n-1} / 2 = ${fmt(sy)}. Asymmetrisch hat jede Person ein Schlüsselpaar: 2 · n = ${2*n}.`}}
+  const k=pick(KEYQ);return{prompt:k[0],fields:[F('Schlüssel','sel',[k[1]],k[1],{opts:['Öffentlicher Schlüssel des Absenders','Privater Schlüssel des Absenders','Öffentlicher Schlüssel des Empfängers','Privater Schlüssel des Empfängers'].map(o=>[o,o])})],ex:'Verschlüsseln mit dem öffentlichen Schlüssel des Empfängers, nur sein privater entschlüsselt. Signieren mit dem eigenen privaten Schlüssel, prüfen mit dem öffentlichen Schlüssel des Absenders.'}}
+};
+
+const num=v=>{v=String(v).replace(/\s/g,'');if(!v.includes(',')&&/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');return v===''?NaN:Number(v)};
+const chk=(f,v)=>{v=String(v??'').trim();
+  switch(f.type){
+  case'int':{const s=v.replace(/[.\s]/g,'').replace(/^\//,'');return /^\d+$/.test(s)&&f.ans.includes(Number(s))}
+  case'bin':{const s=v.replace(/\s/g,'');return /^[01]+$/.test(s)&&parseInt(s,2)===f.ans[0]}
+  case'hex':{const s=v.replace(/\s/g,'').replace(/^0x/i,'').replace(/h$/i,'');return /^[0-9a-f]+$/i.test(s)&&parseInt(s,16)===f.ans[0]}
+  case'ip':return ip2i(v)===f.ans[0];
+  case'num':{const x=num(v),a=f.ans[0];return isFinite(x)&&Math.abs(x-a)<=Math.max(Math.abs(a)*(f.tol??.01),f.abs??.011)}
+  case'sel':return f.ans.includes(v);
+  case'cidr4':{const m=v.replace(/\s/g,'').match(/^(.+)\/(\d+)$/);if(!m)return false;const n=ip2i(m[1]);return n!==null&&`${i2ip(n)}/${+m[2]}`===f.ans[0]}
+  case'v6':{let s=v.replace(/\s/g,'').toLowerCase(),p=f.p;if(s.includes('/')){const z=s.split('/');s=z[0];p=+z[1]}const b=v6p(s);return b!==null&&`${b}/${p}`===f.ans[0]}
+  }return false};
+Object.assign(FD,{G,chk,fmt,pick});
+}
+</script>
+<script>
+{
+const {G,chk,fmt,pick}=window.FD;
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MODS=[
+ ['Zahlensysteme',[['bindec','Binär ↔ Dezimal','Umrechnung mit wählbarer Bittiefe','t0'],['binhex','Binär ↔ Dezimal ↔ Hex','Umrechnung mit wählbarer Bittiefe','hash']]],
+ ['IPv4',[['ipbasic','IP-Grundlagen','Netz-ID, Broadcast und Maske','radio'],['ippro','IP für Profis','Hosts, Maske und Adressbereich','pulse'],['vlsm','Subnetze für Profis','VLSM: mehrere Teilnetze planen','grid'],['classify','Adresseneinordnung','Klasse A–E und Adressart','target'],['hosts','Hosts','Anzahl von Hosts pro Subnetz','users']]],
+ ['IPv6',[['ipv6','IPv6-Subnetting','Teilnetze aus einem Präfix','link']]],
+ ['TCP/UDP · OSI',[['ports','Port & Protokoll','Dienst, Portnummer und TCP/UDP','globe'],['osi','Protokoll → Schicht','OSI-Schicht zu Protokoll oder Gerät','layers']]],
+ ['Strom & Logik',[['power','Volt, Ampere, Watt','Leistung, Akkus, VA·h und USV-Laufzeit','zap'],['gates','Logikgatter','Schaltzeichen: AND, OR, NAND, NOR, XOR, XNOR, NOT','cpu'],['truth','Wahrheitstabelle','Gatter und Ausgang Y zu A und B','table']]],
+ ['Datendurchsatz',[['transfer','Datentransfer','Zeit, Datenmenge und Auslastung','lr'],['rates','Bit- und Byteraten','Datenraten (SI) umrechnen','ud']]],
+ ['Speicher & Sicherheit',[['storage','Speicher & RAID','RAID-Kapazität, Bildgrößen, NAS-Kosten','db'],['backup','Datensicherung','Voll, inkrementell, differenziell, 3-2-1','save'],['security','IT-Sicherheit','Schutzziele, Verschlüsselung, Schlüssel','lock']]]];
+const M={};MODS.forEach(([,l])=>l.forEach(m=>M[m[0]]={t:m[1],s:m[2],i:m[3]}));
+const ALL=Object.keys(M);
+const LEARN={
+ bindec:'<p>Stellenwerte von rechts: 1, 2, 4, 8, 16, 32, 64, 128 (bei 16 Bit weiter bis 32768).</p><p><b>Binär → Dezimal:</b> Werte aller Einsen addieren. <code>1010 1101</code> = 128 + 32 + 8 + 4 + 1 = 173.</p><p><b>Dezimal → Binär:</b> Von links den größten Stellenwert abziehen, der passt, dort eine 1 setzen, sonst 0.</p>',
+ binhex:'<p>Eine Hex-Ziffer entspricht genau 4 Bit (Nibble). A = 10, B = 11 … F = 15.</p><p>Binär in Vierergruppen von rechts teilen und jede Gruppe umrechnen: <code>1011 0110</code> → B 6 → <code>B6</code>. Hex → Dezimal: <code>B6</code> = 11 · 16 + 6 = 182.</p>',
+ ipbasic:'<p><b>Maske:</b> /p heißt p Einsen von links. /26 = 255.255.255.192.</p><p><b>Blockgröße</b> im interessanten Oktett = 256 − Maskenwert dort. Bei /26: 256 − 192 = 64, Netze beginnen bei 0, 64, 128, 192.</p><p><b>Netz-ID:</b> Blockanfang, in dem die IP liegt. <b>Broadcast:</b> nächster Blockanfang − 1.</p>',
+ ippro:'<p>Benötigte Hosts + 2 (Netz-ID, Broadcast), dann aufrunden zur nächsten Zweierpotenz 2<sup>h</sup>. Präfix = 32 − h.</p><p>Beispiel 50 Hosts: 52 → 64 = 2⁶ → /26, 62 nutzbar. Erster Host = Netz-ID + 1, letzter = Broadcast − 1.</p>',
+ vlsm:'<p>1. Bedarfe absteigend sortieren. 2. Pro Netz: Hosts + 2, aufrunden auf Zweierpotenz, daraus Präfix. 3. Ab der Netz-ID lückenlos vergeben, das größte zuerst.</p><p>Beispiel 192.168.1.0/24 mit 100, 50, 20 Hosts: /25 ab .0, /26 ab .128, /27 ab .192.</p>',
+ classify:'<p>Klasse nach dem 1. Oktett: A 1–126, B 128–191, C 192–223, D 224–239 (Multicast), E 240–255.</p><p>Privat: 10.0.0.0/8, 172.16.0.0–172.31.255.255, 192.168.0.0/16. Loopback 127.0.0.0/8, APIPA 169.254.0.0/16. Alles andere in A–C ist öffentlich.</p>',
+ hosts:'<p>Nutzbare Hosts = 2<sup>(32 − p)</sup> − 2. /24 → 254, /27 → 30, /30 → 2.</p><p>Subnetze: von /p0 auf /p1 geliehene Bits = p1 − p0, Anzahl Subnetze = 2<sup>(p1 − p0)</sup>.</p>',
+ ipv6:'<p>128 Bit, 8 Hextets à 16 Bit. Führende Nullen dürfen weg, eine Folge von Null-Hextets darf einmal zu <code>::</code> werden.</p><p>4 Teilnetze = 2 Bit mehr Präfix, 8 = 3 Bit. Finde das Hextet, in dem das neue Präfix endet. Schrittweite dort = 2<sup>(16 − belegte Bits im Hextet)</sup>. /48 → /50: 3. Hextet, Schritt 2¹⁴ = 4000<sub>16</sub>, also …:0000, …:4000, …:8000, …:c000.</p>',
+ ports:'<p>Klassiker: FTP 20/21, SSH 22, Telnet 23, SMTP 25, DNS 53, DHCP 67/68, TFTP 69, HTTP 80, POP3 110, NTP 123, IMAP 143, SNMP 161, LDAP 389, HTTPS 443, SMB 445, IMAPS 993, POP3S 995, RDP 3389.</p><p>UDP für kurze Anfragen und Zeitkritisches (DNS, DHCP, NTP, SNMP, TFTP), TCP für Verbindungen mit Zustellgarantie.</p>',
+ osi:'<p>7 Anwendung, 6 Darstellung, 5 Sitzung, 4 Transport, 3 Vermittlung, 2 Sicherung, 1 Bitübertragung.</p><p>Merkhilfe Geräte: Hub/Repeater 1, Switch/Bridge 2 (MAC), Router 3 (IP). TCP/UDP 4, Anwendungsprotokolle wie HTTP, DNS, SMTP 7.</p>',
+ power:'<p><b>P = U · I</b>, also I = P / U. <b>Energie</b> in Wh = U · Ah. Akkus in Reihe: Spannungen addieren, Ah bleiben.</p><p><b>Laufzeit</b> in Minuten = nutzbare Wh / Last in W · 60. Bei Scheinleistung zuerst P = S · cos φ, bei Wirkungsgrad die Wh mit η multiplizieren.</p>',
+ gates:'<p>DIN-Symbole: <code>&</code> = AND, <code>≥1</code> = OR, <code>=1</code> = XOR, <code>1</code> = Puffer bzw. mit Kreis NOT.</p><p>Ein Kreis am Ausgang negiert: & mit Kreis = NAND, ≥1 mit Kreis = NOR, =1 mit Kreis = XNOR.</p>',
+ truth:'<p>Reihenfolge 00, 01, 10, 11:</p><p>AND 0001 · OR 0111 · XOR 0110 · NAND 1110 · NOR 1000 · XNOR 1001.</p>',
+ transfer:'<p>Alles in Bit umrechnen: Byte · 8. <b>Zeit</b> = Datenmenge in Bit / (Rate in bit/s · Auslastung).</p><p><b>Auslastung</b> = übertragene Bit / (Rate · Zeit). Achte auf SI (10⁶) gegen binär (2²⁰).</p>',
+ rates:'<p>Erst in bit/s umrechnen, dann in die Zieleinheit. Byte = 8 Bit. SI: k = 10³, M = 10⁶, G = 10⁹. Binär: Ki = 1024, Mi = 1024².</p><p>100 Mbit/s = 100.000.000 bit/s / 8 = 12,5 MB/s.</p>',
+ storage:'<p><b>RAID-Nutzkapazität:</b> 0 = n · s, 1 = s, 5 = (n − 1) · s, 6 = (n − 2) · s, 10 = n · s / 2. Ausfälle: 0 → 0, 1/5/10 → 1, 6 → 2.</p><p><b>Bildgröße</b> = Breite · Höhe · Farbtiefe / 8 Byte. MiB = Byte / 1.048.576. TB → TiB: · 10¹² / 2⁴⁰.</p>',
+ backup:'<p><b>Voll:</b> alles, setzt Archivbit zurück. <b>Inkrementell:</b> Änderungen seit der letzten Sicherung, setzt zurück. Restore = Voll + alle Inkrementellen. <b>Differenziell:</b> Änderungen seit der letzten Vollsicherung, setzt nicht zurück. Restore = Voll + letzte Differenzielle.</p><p>3-2-1: 3 Kopien, 2 Medientypen, 1 außer Haus. GVS: Sohn täglich, Vater wöchentlich, Großvater monatlich.</p>',
+ security:'<p><b>Schutzziele:</b> Vertraulichkeit (wer darf lesen), Integrität (unverändert, korrekt), Verfügbarkeit (nutzbar, wenn gebraucht).</p><p><b>Schlüssel:</b> symmetrisch n · (n − 1) / 2, asymmetrisch 2 · n. Verschlüsseln mit öffentlichem Schlüssel des Empfängers, signieren mit eigenem privaten Schlüssel.</p>'};
+const IC={
+ radio:'<path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5M19.1 4.9C23 8.8 23 15.1 19.1 19"/><circle cx="12" cy="12" r="2"/>',
+ pulse:'<circle cx="12" cy="12" r="10"/><path d="M6 13c2-4 4-4 6 0s4 4 6 0"/>',
+ grid:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>',
+ target:'<circle cx="12" cy="12" r="8"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/>',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/>',
+ link:'<circle cx="12" cy="12" r="10"/><path d="M10.5 13.5a2.8 2.8 0 0 0 4 0l2-2a2.8 2.8 0 0 0-4-4l-.8.8M13.5 10.5a2.8 2.8 0 0 0-4 0l-2 2a2.8 2.8 0 0 0 4 4l.8-.8"/>',
+ globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+ layers:'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+ zap:'<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+ cpu:'<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
+ table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M12 4v16"/>',
+ lr:'<circle cx="12" cy="12" r="10"/><path d="M8 9h8l-2.5-2.5M16 15H8l2.5 2.5"/>',
+ ud:'<circle cx="12" cy="12" r="10"/><path d="M9 16V8l-2.5 2.5M15 8v8l2.5-2.5"/>',
+ db:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/>',
+ save:'<rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/>',
+ lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ repeat:'<path d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/>',
+ bars:'<path d="M3 3v18h18M8 17v-6M13 17V7M18 17v-4"/>',
+ book:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+ cap:'<path d="M22 10 12 5 2 10l10 5zM6 12v5c3 3 9 3 12 0v-5M22 10v6"/>',
+ sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+ trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+ hist:'<path d="M3 12a9 9 0 1 0 2.6-6.4L3 8M3 3v5h5M12 7v5l3 2"/>',
+ chev:'<path d="m9 18 6-6-6-6"/>',back:'<path d="m15 18-6-6 6-6"/>',check:'<path d="M20 6 9 17l-5-5"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const ic=k=>k==='t0'?'<b class="gl">0</b>':k==='hash'?'<b class="gl sq">#</b>':svg(k);
+
+/* Gespeicherte Daten */
+let S=Object.assign({name:'Tim',bits:'auto',diff:'n',min:10,ediff:'n',sel:ALL.slice(),weak:true},ls.get('fd.s',{}));
+const known=ls.get('fd.k',null);
+if(known){ALL.forEach(m=>{if(!known.includes(m)&&!S.sel.includes(m))S.sel.push(m)})}
+S.sel=ALL.filter(m=>S.sel.includes(m));
+ls.set('fd.k',ALL);
+window.FD.S=S;
+let H=ls.get('fd.h',[]),ST=ls.get('fd.st',{}),W=ls.get('fd.w',[]);
+const saveS=()=>ls.set('fd.s',S),saveW=()=>ls.set('fd.w',W);
+const acc=m=>{const r=ST[m]?.r;return r&&r.length?r.reduce((a,b)=>a+b,0)/r.length:null};
+const rec=(m,good)=>{const o=ST[m]||(ST[m]={n:0,ok:0,r:[]});o.n++;if(good)o.ok++;o.r.push(good?1:0);if(o.r.length>20)o.r.shift();ls.set('fd.st',ST)};
+const wpick=mods=>{const w=mods.map(m=>{const a=acc(m);return a===null?2.2:1+4*(1-a)}),t=w.reduce((a,b)=>a+b,0);let x=Math.random()*t;for(let i=0;i<mods.length;i++){x-=w[i];if(x<=0)return mods[i]}return mods[mods.length-1]};
+const wkey=q=>q.prompt+'|'+(q.big||'')+'|'+q.fields.map(f=>f.label+f.show).join(',');
+const addW=(m,q)=>{const k=wkey(q);W=W.filter(x=>wkey(x.q)!==k);W.unshift({mod:m,q});if(W.length>40)W.length=40;saveW()};
+
+let st={view:'home',mode:'p',src:'mod',mod:null,q:null,checked:false,stat:{ok:0,n:0},exam:null,list:'board',vals:[]};
+let timer=null;
+
+/* Statisches Markup */
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=svg(e.dataset.i));
+$('#b-board').innerHTML=svg('trophy')+'Bestenliste';
+$('#b-hist').innerHTML=svg('hist')+'Verlauf';
+$('#b-stat').innerHTML=svg('bars')+'Statistik';
+$('#b-back').innerHTML=svg('back');$('#b-lback').innerHTML=svg('back');
+$('#ticks').innerHTML=Array.from({length:11},(_,i)=>`<span data-t="${10+i*5}"></span>`).join('');
+
+const greet=()=>{const h=new Date().getHours(),g=h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend';$('#greet').textContent=S.name?`${g}, ${S.name}!`:`${g}!`};
+const chip=m=>{const a=acc(m);if(a===null)return '';const p=Math.round(a*100);return `<span class="acc ${p<60?'lo':p<85?'mid':'hi'}" aria-label="Trefferquote ${p} Prozent">${p} %</span>`};
+const renderHome=()=>{greet();
+  $('#mods').innerHTML=MODS.map(([g,l])=>`<div class="grp"><span class="tag">${g}</span>${l.map(m=>`<button class="row" type="button" data-m="${m[0]}"><span class="ico">${ic(m[3])}</span><span><h3>${m[1]}</h3><p>${m[2]}</p></span>${chip(m[0])}<span class="chev">${svg('chev')}</span></button>`).join('')}</div>`).join('');
+  $('#retryN').textContent=`${W.length} offen`;$('#b-retry').disabled=!W.length};
+
+const go=v=>{st.view=v;['home','exam','set','quiz','res','list'].forEach(x=>$('#v-'+x).hidden=x!==v);
+  const tab=v==='quiz'?(st.mode==='e'?'exam':'home'):v==='res'||v==='list'?'exam':v;
+  document.querySelectorAll('#tabs button').forEach(b=>b.dataset.v===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  $('#tabs').hidden=v==='quiz';window.scrollTo(0,0)};
+
+/* Prüfungs-Setup */
+const renderExam=()=>{$('#dur').value=S.min;$('#durL').textContent=`${S.min} Minuten`;
+  document.querySelectorAll('#ticks span').forEach(t=>t.classList.toggle('on',+t.dataset.t<=S.min));
+  document.querySelectorAll('#ediff button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.ediff));
+  $('#b-wt').setAttribute('aria-pressed',S.weak);$('#b-wt .ck').innerHTML=S.weak?svg('check'):'';
+  $('#tgl').innerHTML=ALL.map(m=>`<button class="tg" type="button" data-m="${m}" aria-pressed="${S.sel.includes(m)}"><span class="ico">${ic(M[m].i)}</span>${M[m].t}<span class="ck">${S.sel.includes(m)?svg('check'):''}</span></button>`).join('');
+  $('#b-start').disabled=!S.sel.length;$('#startN').textContent=`${S.sel.length} ${S.sel.length===1?'Modul':'Module'}`;
+  $('#b-all').textContent=S.sel.length===ALL.length?'Keine wählen':'Alle wählen'};
+
+/* Einstellungen */
+const renderSet=()=>{$('#s-name').value=S.name;$('#s-bits').value=S.bits;document.querySelectorAll('#pdiff button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===S.diff))};
+
+/* Aufgabe */
+const im=t=>t==='int'||t==='bin'?'numeric':t==='num'?'decimal':'text';
+const newQ=()=>{st.checked=false;st.vals=[];
+  if(st.mode==='e'){st.mod=S.weak?wpick(st.exam.mods):pick(st.exam.mods);st.q=G[st.mod](st.exam.diff)}
+  else if(st.src==='retry'){if(!W.length){renderHome();go('home');return}st.mod=W[0].mod;st.q=W[0].q}
+  else{if(st.src==='mix')st.mod=wpick(ALL);st.q=G[st.mod](S.diff)}
+  renderQ()};
+const statTxt=()=>{if(st.mode==='e'){const s=Math.max(0,Math.ceil((st.exam.end-Date.now())/1000));$('#qS').classList.toggle('warn',s<=60);return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')} · ${st.exam.pts} P`}
+  $('#qS').classList.remove('warn');if(st.src==='retry')return `${W.length} offen`;return `${st.stat.ok}/${st.stat.n}`};
+const renderQ=()=>{const q=st.q;$('#qT').textContent=(st.src==='mix'&&st.mode!=='e'?'Mix · ':st.src==='retry'&&st.mode!=='e'?'Fehler · ':'')+M[st.mod].t;$('#qS').textContent=statTxt();
+  $('#b-back').setAttribute('aria-label',st.mode==='e'?'Prüfung beenden':'Zurück');
+  $('#learnT').innerHTML=LEARN[st.mod]||'';$('#learn').hidden=st.mode==='e';
+  $('#qP').innerHTML=`<p class="pr">${q.prompt}</p>${q.big?`<div class="big${q.big.length>20?' sm':''}">${q.big}</div>`:''}${q.html||''}`;
+  $('#qF').innerHTML=q.fields.map((f,i)=>`<label class="fl" for="f${i}"><span>${f.label}</span>${f.type==='sel'?`<select id="f${i}"><option value="">Auswählen …</option>${f.opts.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('')}</select>`:`<input id="f${i}" inputmode="${im(f.type)}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="${esc(f.ph||'')}">`}<em class="sol"></em></label>`).join('');
+  $('#qE').innerHTML='';$('#b-go').textContent='Prüfen';
+  st.vals.forEach((v,i)=>{const e=$('#f'+i);if(e)e.value=v});
+  if(st.checked)paint();else{const f=$('#f0');if(f&&matchMedia('(hover:hover)').matches)f.focus()}};
+const paint=()=>{const q=st.q;let ok=0;
+  q.fields.forEach((f,i)=>{const e=$('#f'+i),good=chk(f,e.value),l=e.closest('.fl');l.classList.toggle('ok',good);l.classList.toggle('bad',!good);l.querySelector('.sol').textContent=good?'Richtig':`Lösung: ${f.show}`;if(good)ok++;e.readOnly=true});
+  const all=ok===q.fields.length;
+  $('#qE').innerHTML=`<div class="ex${all?'':' no'}"><b>${all?'Richtig.':ok?`${ok} von ${q.fields.length} richtig.`:'Leider falsch.'}</b> ${q.ex}</div>`;
+  $('#b-go').textContent=st.mode==='e'&&Date.now()>=st.exam.end?'Auswertung':st.src==='retry'&&st.mode!=='e'&&!W.length?'Alle erledigt':'Weiter';return ok};
+const submit=e=>{e.preventDefault();
+  if(!st.checked){st.vals=st.q.fields.map((_,i)=>$('#f'+i).value);if(st.vals.every(v=>!v.trim())){$('#f0').focus();return}
+    st.checked=true;const n=st.q.fields.length;
+    let ok=0;st.q.fields.forEach((f,i)=>{if(chk(f,st.vals[i]))ok++});const all=ok===n;
+    rec(st.mod,all);
+    if(st.mode==='e'){st.exam.n++;st.exam.fo+=ok;st.exam.ft+=n;if(all)st.exam.pts++;if(!all)addW(st.mod,st.q)}
+    else if(st.src==='retry'){const it=W.shift();if(!all&&it)W.push(it);saveW()}
+    else{st.stat.n++;if(all)st.stat.ok++;else addW(st.mod,st.q)}
+    paint();$('#qS').textContent=statTxt();$('#b-go').focus();return}
+  if(st.mode==='e'&&Date.now()>=st.exam.end){finish();return}
+  newQ()};
+
+/* Prüfung */
+const tick=()=>{if(!st.exam)return;$('#qS').textContent=statTxt();if(Date.now()>=st.exam.end&&!st.checked)finish()};
+const startExam=()=>{if(!S.sel.length)return;st.mode='e';st.src='mod';st.exam={end:Date.now()+S.min*60000,dur:S.min,diff:S.ediff,mods:S.sel.slice(),pts:0,n:0,fo:0,ft:0};clearInterval(timer);timer=setInterval(tick,500);newQ();go('quiz')};
+const finish=()=>{clearInterval(timer);const x=st.exam;if(!x)return;st.exam=null;
+  const accp=x.ft?Math.round(x.fo/x.ft*100):0,r={t:Date.now(),dur:x.dur,diff:x.diff,pts:x.pts,n:x.n,acc:accp,m:x.mods.length};
+  if(x.n){H.push(r);if(H.length>300)H=H.slice(-300);ls.set('fd.h',H)}
+  $('#rN').textContent=x.pts;
+  $('#rKV').innerHTML=[[x.n,'Aufgaben'],[accp+' %','Felder richtig'],[x.diff==='x'?'Experte':'Normal',`${x.dur} min`]].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
+  st.mode='p';go('res')};
+const dt=t=>new Date(t).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
+const renderList=k=>{st.list=k;$('#lT').textContent={board:'Bestenliste',hist:'Verlauf',stat:'Statistik'}[k];
+  if(k==='stat'){const rows=ALL.map(m=>({m,a:acc(m),n:ST[m]?.n||0,ok:ST[m]?.ok||0})).sort((a,b)=>(a.a===null)-(b.a===null)||a.a-b.a);
+    $('#lL').innerHTML=`<li class="note">Trefferquote aus den letzten 20 Aufgaben je Modul, schwächste zuerst.</li>`+rows.map(r=>{const p=r.a===null?null:Math.round(r.a*100),c=p===null?'':p<60?'var(--bad)':p<85?'#f0c35a':'var(--lime)';
+      return `<li><span class="rk">${ic(M[r.m].i).replace('<svg','<svg style="width:18px;height:18px"')}</span><span class="tx">${M[r.m].t}<small>${r.n?`${r.n} Aufgaben gesamt, ${r.ok} komplett richtig`:'Noch nicht geübt'}</small><span class="sb"><i style="width:${p??0}%;background:${c}"></i></span></span><span class="sc" style="color:${c||'var(--mu)'}">${p===null?'–':p+' %'}</span></li>`}).join('');
+    go('list');return}
+  const rows=k==='board'?H.slice().sort((a,b)=>b.pts/b.dur-a.pts/a.dur||b.acc-a.acc).slice(0,10):H.slice().reverse();
+  $('#lL').innerHTML=rows.length?rows.map((r,i)=>`<li>${k==='board'?`<span class="rk">${i+1}</span>`:''}<span class="tx">${r.dur} Minuten · ${r.diff==='x'?'Experte':'Normal'}<small>${dt(r.t)} · ${r.m} Module · ${r.acc} % der Felder richtig</small></span><span class="sc">${r.pts} P<small>${k==='board'?fmt(r.pts/r.dur*10,1)+' P / 10 min':r.n+' Aufgaben'}</small></span></li>`).join(''):`<li class="empty">Noch keine Prüfung abgeschlossen.</li>`;
+  go('list')};
+
+/* Backup */
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec=c=>JSON.parse(decodeURIComponent(escape(atob(c.replace(/\s/g,'')))));
+const msg=t=>$('#bk-msg').textContent=t;
+
+/* Events */
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;if(v==='exam')renderExam();if(v==='set')renderSet();if(v==='home')renderHome();go(v)});
+$('#mods').addEventListener('click',e=>{const b=e.target.closest('.row');if(!b)return;st.mode='p';st.src='mod';st.mod=b.dataset.m;st.stat={ok:0,n:0};newQ();go('quiz')});
+$('#b-weak').addEventListener('click',()=>{st.mode='p';st.src='mix';st.stat={ok:0,n:0};newQ();go('quiz')});
+$('#b-retry').addEventListener('click',()=>{if(!W.length)return;st.mode='p';st.src='retry';st.stat={ok:0,n:0};newQ();go('quiz')});
+$('#qf').addEventListener('submit',submit);
+let armQ=false;
+$('#b-back').addEventListener('click',()=>{if(st.mode==='e'){if(!armQ){armQ=true;$('#b-back').textContent='Beenden?';setTimeout(()=>{armQ=false;$('#b-back').innerHTML=svg('back')},2500);return}armQ=false;$('#b-back').innerHTML=svg('back');finish();return}renderHome();go('home')});
+$('#dur').addEventListener('input',e=>{S.min=+e.target.value;saveS();renderExam()});
+$('#ediff').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.ediff=b.dataset.d;saveS();renderExam()});
+$('#b-wt').addEventListener('click',()=>{S.weak=!S.weak;saveS();renderExam()});
+$('#tgl').addEventListener('click',e=>{const b=e.target.closest('.tg');if(!b)return;const m=b.dataset.m;S.sel=S.sel.includes(m)?S.sel.filter(x=>x!==m):ALL.filter(x=>x===m||S.sel.includes(x));saveS();renderExam()});
+$('#b-all').addEventListener('click',()=>{S.sel=S.sel.length===ALL.length?[]:ALL.slice();saveS();renderExam()});
+$('#b-start').addEventListener('click',startExam);
+$('#b-again').addEventListener('click',()=>{renderExam();startExam()});
+$('#b-rb').addEventListener('click',()=>renderList('board'));
+$('#b-board').addEventListener('click',()=>renderList('board'));
+$('#b-hist').addEventListener('click',()=>renderList('hist'));
+$('#b-stat').addEventListener('click',()=>renderList('stat'));
+$('#b-lback').addEventListener('click',()=>{renderExam();go('exam')});
+$('#s-name').addEventListener('input',e=>{S.name=e.target.value.trim();saveS()});
+$('#s-bits').addEventListener('change',e=>{S.bits=e.target.value;saveS()});
+$('#pdiff').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.diff=b.dataset.d;saveS();renderSet()});
+$('#b-exp').addEventListener('click',async()=>{const c=enc({v:1,s:S,h:H,st:ST,w:W});$('#bk-outL').hidden=false;$('#bk-out').value=c;
+  try{await navigator.clipboard.writeText(c);msg('Code erzeugt und in die Zwischenablage kopiert.')}catch(e){$('#bk-out').select();msg('Code erzeugt. Markieren und kopieren.')}});
+let armI=false;
+$('#b-imp').addEventListener('click',e=>{const b=e.currentTarget;let d;try{d=dec($('#bk-in').value);if(!d||d.v!==1)throw 0}catch(x){msg('Das ist kein gültiger Backup-Code.');return}
+  if(!armI){armI=true;b.textContent='Wirklich überschreiben?';msg(`Backup mit ${d.h?.length||0} Prüfungen und ${d.w?.length||0} offenen Fehlern. Deine aktuellen Daten werden ersetzt.`);setTimeout(()=>{armI=false;b.textContent='Wiederherstellen'},4000);return}
+  armI=false;b.textContent='Wiederherstellen';
+  S=Object.assign(S,d.s||{});S.sel=ALL.filter(m=>(S.sel||ALL).includes(m));window.FD.S=S;H=Array.isArray(d.h)?d.h:[];ST=d.st&&typeof d.st==='object'?d.st:{};W=Array.isArray(d.w)?d.w.filter(x=>x&&M[x.mod]&&x.q):[];
+  saveS();ls.set('fd.h',H);ls.set('fd.st',ST);saveW();$('#bk-in').value='';renderSet();msg('Backup eingespielt.')});
+let armR=false;
+$('#b-reset').addEventListener('click',e=>{const b=e.currentTarget;if(!armR){armR=true;b.classList.add('armed');b.textContent='Wirklich alles löschen?';setTimeout(()=>{armR=false;b.classList.remove('armed');b.textContent='Alle Ergebnisse löschen'},3000);return}
+  H=[];ST={};W=[];ls.set('fd.h',H);ls.set('fd.st',ST);saveW();armR=false;b.classList.remove('armed');b.textContent='Gelöscht'});
+
+/* Start, Zustand bei Aktualisierung behalten */
+const boot=d=>{renderHome();renderExam();renderSet();
+  if(d&&d.view){Object.assign(st,d);st.src=st.src||'mod';
+    if(st.view==='quiz'&&st.q&&M[st.mod]){if(st.mode==='e'&&st.exam){timer=setInterval(tick,500)}renderQ();go('quiz');if(st.mode==='e'&&st.exam&&Date.now()>=st.exam.end&&!st.checked)finish();return}
+    if(st.view==='list'){renderList(st.list);return}
+    if(['home','exam','set'].includes(st.view)){go(st.view);return}}
+  go('home')};
+const h=window.claude?.hot;
+h?.snapshot?.(()=>{if(st.view==='quiz'&&!st.checked&&st.q)st.vals=st.q.fields.map((_,i)=>$('#f'+i)?.value||'');return JSON.parse(JSON.stringify(st))});
+if(h?.ready)h.ready(d=>boot(d));else boot(h?.data);
+}
+</script>
+<script>
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
