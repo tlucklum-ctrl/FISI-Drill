@@ -330,7 +330,7 @@ binhex(d){const b=bitsFor(d),n=R(1,2**b-1),bin=n.toString(2).padStart(b,'0'),hex
   return{prompt:`Gegeben ist die Zahl in ${lab[g]} (${b} Bit). Ergänze die beiden anderen Darstellungen.`,big:val[g],fields:Object.keys(all).filter(k=>k!==g).map(k=>all[k]),ex:`Je 4 Bit ergeben eine Hex-Ziffer: ${nib}. Dezimal: ${setb(n)} = ${n}.`}},
 ipbasic(d){const p=d==='x'?R(9,30):pick([16,20,22,24,25,26,27,28,29,30]),ip=rndIP(),m=mask(p),net=(ip&m)>>>0,bc=(net|~m)>>>0;
   return{prompt:'Bestimme Subnetzmaske, Netz-ID und Broadcast.',big:`${i2ip(ip)}/${p}`,fields:[F('Subnetzmaske','ip',[m],i2ip(m),{ph:'255.255.…'}),F('Netz-ID','ip',[net],i2ip(net)),F('Broadcast','ip',[bc],i2ip(bc))],ex:magic(p,ip)+` Netz-ID ${i2ip(net)}, Broadcast ${i2ip(bc)}.`}},
-ippro(d){const h=d==='x'?R(5,4000):R(5,500),b=Math.ceil(Math.log2(h+2)),p=32-b,ip=rndIP(),m=mask(p),net=(ip&m)>>>0,bc=(net|~m)>>>0;
+ippro(d){const h=d==='x'?R(5,4000):R(5,500),b=Math.ceil(Math.log2(h+2)),p=32-b,m=mask(p),net=(rndIP()&m)>>>0,bc=(net|~m)>>>0,ip=R(net+1,bc-1);
   return{prompt:`Ein Host hat die IP-Adresse unten. Sein Netz muss mindestens ${fmt(h)} Hosts fassen und soll so klein wie möglich sein.`,big:i2ip(ip),fields:[F('Subnetzmaske','ip',[m],`${i2ip(m)} (/${p})`),F('Nutzbare Hosts','int',[2**b-2],fmt(2**b-2)),F('Erster Host','ip',[net+1],i2ip(net+1)),F('Letzter Host','ip',[bc-1],i2ip(bc-1))],ex:`${fmt(h)} Hosts + Netz-ID + Broadcast = ${fmt(h+2)} Adressen. Die nächste Zweierpotenz ist 2<sup>${b}</sup> = ${fmt(2**b)}, also /${p}. `+magic(p,ip)}},
 vlsm(d){const x=d==='x',p0=x?22:24,tot=2**(32-p0),cnt=x?R(4,5):R(3,4);
   const base=x?ip2i(`10.${R(0,255)}.${R(0,63)*4}.0`):ip2i(`192.168.${R(0,255)}.0`);
